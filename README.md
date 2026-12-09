@@ -76,4 +76,4 @@ message PayResponse { bool success = 1; string payment_id = 2; }
 ```json
 { "type": "order.created", "order_id": 1, "amount": 1500 }
 ```
-author DI
+author DI.
