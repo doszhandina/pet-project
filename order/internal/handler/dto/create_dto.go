@@ -12,3 +12,7 @@ func (o OrderCreateDTO) Validate() error {
 	}
 	return nil
 }
+
+type OrderCreateResponse struct {
+	ID int `json:"id"`
+}

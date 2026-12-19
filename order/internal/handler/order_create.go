@@ -30,7 +30,16 @@ func (h *Handler) OrderCreate(w http.ResponseWriter, r *http.Request) {
 	}
 	id, err := h.svc.OrderCreate(orderEntity)
 	if err != nil {
-		//обработка ошибки
+		slog.Error("error creating order", "err", err)
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
 	}
-	//ответ клиенту об успешном создании заказа
+
+	// ответ клиенту об успешном создании заказа
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	err = json.NewEncoder(w).Encode(dto.OrderCreateResponse{ID: id})
+	if err != nil {
+		slog.Error("error encoding response", "err", err)
+	}
 }
